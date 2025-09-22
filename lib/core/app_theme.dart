@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const seed = Color(0xFF4F46E5); // indigo-600
+  static const seed = Color(0xFF4F46E5); 
   static const success = Color(0xFF16A34A);
   static const warning = Color(0xFFF59E0B);
   static const danger  = Color(0xFFDC2626);

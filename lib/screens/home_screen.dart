@@ -55,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          // ✅ الثيم
           PopupMenuButton<String>(
             onSelected: (val) async {
               final tp = context.read<ThemeProvider>();
@@ -90,7 +89,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: Column(
         children: [
-          // ✅ فلتر بالفولدر
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: Row(
@@ -128,12 +126,11 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Consumer<UiSettingsProvider>(
               builder: (context, ui, _) {
                 if (ui.grid) {
-                  // ✅ GridView
                   return GridView.builder(
                     padding: const EdgeInsets.all(8),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, // اتنين جنب بعض
+                          crossAxisCount: 2, 
                           childAspectRatio: 3 / 2,
                         ),
                     itemCount: notes.length,
@@ -155,7 +152,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   );
                 } else {
-                  // ✅ ListView (كارت واحد في الصف)
                   return ListView.builder(
                     itemCount: notes.length,
                     itemBuilder: (_, i) {

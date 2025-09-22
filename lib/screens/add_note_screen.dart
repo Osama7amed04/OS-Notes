@@ -20,7 +20,6 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
   int _color = 0xFFFFFFFF;
   String? _folderId;
 
-  // 🟢 هنا حطيت ألوان كتير تقدر تختار منها
   final List<int> availableColors = [
     0xFFFFFFFF, // White
     0xFFFFF59D, // Yellow

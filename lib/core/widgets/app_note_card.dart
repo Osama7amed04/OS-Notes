@@ -56,7 +56,6 @@ class AppNoteCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ✅ الشريط الملون شمال
             Container(
               width: 8,
               decoration: BoxDecoration(
@@ -68,7 +67,6 @@ class AppNoteCard extends StatelessWidget {
               ),
             ),
 
-            // ✅ باقي الكارت
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(8),
@@ -76,7 +74,6 @@ class AppNoteCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // العنوان + الأكشنز
                     Row(
                       children: [
                         Expanded(
@@ -86,14 +83,13 @@ class AppNoteCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: Colors.black, // 👈 أسود دايمًا
+                              color: Colors.black, 
                             ),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                           ),
                         ),
-                        const SizedBox(width: 4), // مسافة صغيرة
-                        // الأيكونات في Container مضغوط
+                        const SizedBox(width: 4), 
                         Container(
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -110,7 +106,7 @@ class AppNoteCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 2), // مسافة صغيرة جداً
+                              const SizedBox(width: 2), 
                               InkWell(
                                 onTap: onDelete,
                                 borderRadius: BorderRadius.circular(16),
@@ -129,7 +125,6 @@ class AppNoteCard extends StatelessWidget {
                       ],
                     ),
 
-                    // النص (سطر واحد)
                     const SizedBox(height: 2),
                     Text(
                       note.body,
@@ -138,12 +133,11 @@ class AppNoteCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 14,
                         color: Colors.black,
-                      ), // 👈 أسود
+                      ), 
                     ),
 
                     const SizedBox(height: 4),
 
-                    // ✅ التاريخ شمال + فولدر يمين
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -152,7 +146,7 @@ class AppNoteCard extends StatelessWidget {
                             _formatDate(note.createdAt),
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Colors.black, // 👈 أسود
+                              color: Colors.black, 
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -166,14 +160,14 @@ class AppNoteCard extends StatelessWidget {
                                 Icons.folder_outlined,
                                 size: 14,
                                 color: Colors.black,
-                              ), // 👈 أسود
+                              ),
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
                                   folder.name,
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Colors.black, // 👈 أسود
+                                    color: Colors.black, 
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.right,

@@ -9,7 +9,7 @@ class NoteProvider extends ChangeNotifier {
   List<NoteModel> get notes => List.unmodifiable(_notes);
 
   Future<void> init() async {
-    await DatabaseHelper.instance.database; // Ensure DB is initialized
+    await DatabaseHelper.instance.database; 
     await loadNotes();
   }
 
@@ -34,7 +34,7 @@ class NoteProvider extends ChangeNotifier {
   }
 
   Future<void> updateAt(int index, NoteModel updated) async {
-    if (index < 0 || index >= _notes.length) return; // حماية
+    if (index < 0 || index >= _notes.length) return; 
 
     final db = await DatabaseHelper.instance.database;
     final current = _notes[index];
@@ -91,6 +91,6 @@ class NoteProvider extends ChangeNotifier {
     } else {
       await db.delete('notes', where: 'folderId = ?', whereArgs: [folderId]);
     }
-    await loadNotes(); // Reload after bulk operation
+    await loadNotes(); 
   }
 }

@@ -31,7 +31,7 @@ class NoteModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id, // Will be null on insert
+      'id': id, 
       'title': title,
       'body': body,
       'createdAt': createdAt.toIso8601String(),

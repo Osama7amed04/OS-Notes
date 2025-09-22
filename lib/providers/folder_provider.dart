@@ -11,7 +11,7 @@ class FolderProvider extends ChangeNotifier {
   List<FolderModel> get folders => List.unmodifiable(_folders);
 
   Future<void> init() async {
-    await DatabaseHelper.instance.database; // Ensure DB is initialized
+    await DatabaseHelper.instance.database; 
     await _ensureUnfiled();
     await loadFolders();
   }
