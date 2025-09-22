@@ -20,6 +20,17 @@ A clean and responsive Flutter notes application that works seamlessly across al
 - Folders Management Screen
 - Responsive Design Examples
 
+## Download 📥
+
+### Ready to try the app? Download the latest version!
+
+**🤖 Android APK**: [OS-Notes-v1.0.0.apk](releases/OS-Notes-v1.0.0.apk)
+- **Version**: 1.0.0
+- **Size**: ~22 MB
+- **Requirements**: Android 5.0+ (API 21)
+
+📁 More releases and installation instructions available in the [releases](releases/) folder.
+
 ## Features ✨
 
 - **Responsive Design**: Adapts beautifully to different screen sizes (mobile, tablet, desktop)
