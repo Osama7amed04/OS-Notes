@@ -180,6 +180,8 @@ The app follows a clean architecture pattern:
 
 ## Contributing 🤝
 
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
+
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
@@ -188,12 +190,18 @@ The app follows a clean architecture pattern:
 
 ## Changelog 📋
 
-### Latest Version
-- ✅ Cleaned up duplicate files and unused assets
-- ✅ Reorganized project structure for better maintainability
-- ✅ Updated import paths and dependencies
-- ✅ Improved code organization with proper folder structure
-- ✅ Enhanced README documentation
+See [CHANGELOG.md](CHANGELOG.md) for a detailed list of changes and updates.
+
+### Latest Version (1.0.0)
+- ✅ Complete notes app with folder organization
+- ✅ Clean project structure with organized folders
+- ✅ Responsive design for all screen sizes  
+- ✅ User authentication system
+- ✅ SQLite database for local storage
+- ✅ Material Design 3 UI
+- ✅ Color-coded folders and notes
+- ✅ Search functionality
+- ✅ Customizable UI settings
 
 ## Developer 👨‍💻
 
@@ -211,9 +219,16 @@ The app follows a clean architecture pattern:
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+## Security 🔒
+
+Please see our [Security Policy](SECURITY.md) for reporting vulnerabilities and security best practices.
+
 ## Support 💬
 
-If you have any questions or need help, please open an issue on GitHub.
+If you have any questions or need help:
+- 📋 Open an issue on GitHub
+- 📧 Contact the developer: Osama Elkayyal
+- 📚 Check the documentation and contributing guidelines
 
 ---
 
