@@ -6,11 +6,19 @@ A clean and responsive Flutter notes application that works seamlessly across al
 
 ## Screenshots 📱
 
-<p align="center">
+<div align="center">
   <img src="assets/icon/icon.jpg" alt="App Icon" width="100"/>
-</p>
+  
+  ### App Icon
+  *Beautiful and clean app icon design*
+</div>
 
-*More screenshots coming soon...*
+### Coming Soon 📸
+- Login Screen Screenshot
+- Home Screen with Notes
+- Add/Edit Note Screen
+- Folders Management Screen
+- Responsive Design Examples
 
 ## Features ✨
 
@@ -190,9 +198,14 @@ The app follows a clean architecture pattern:
 ## Developer 👨‍💻
 
 **Osama Elkayyal**
-- Passionate Flutter developer
-- Focus on clean code and user experience
-- Expertise in cross-platform mobile development
+- 🚀 Passionate Flutter Developer
+- 🎯 Focus on clean code and exceptional user experience
+- 💻 Expertise in cross-platform mobile development
+- 📱 Specializing in responsive and modern UI/UX design
+
+### Connect with me:
+- GitHub: [@Osama7amed04](https://github.com/Osama7amed04)
+- Repository: [OS-Notes](https://github.com/Osama7amed04/OS-Notes)
 
 ## License 📄
 
