@@ -24,7 +24,7 @@ A clean and responsive Flutter notes application that works seamlessly across al
 
 ### Ready to try the app? Download the latest version!
 
-**🤖 Android APK**: [OS-Notes-v1.0.0.apk](releases/OS-Notes-v1.0.0.apk)
+**🤖 Android APK**: [OS-Notes-v1.0.0.apk]([releases/OS-Notes-v1.0.0.apk](https://github.com/Osama7amed04/OS-Notes/raw/main/releases/OS-Notes-v1.0.0.apk))
 - **Version**: 1.0.0
 - **Size**: ~22 MB
 - **Requirements**: Android 5.0+ (API 21)
