@@ -68,126 +68,129 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              controller: _titleCtrl,
-              keyboardType: TextInputType.text,
-              decoration: const InputDecoration(labelText: 'Title'),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _bodyCtrl,
-              keyboardType: TextInputType.text,
-              decoration: const InputDecoration(labelText: 'Body'),
-              maxLines: 6,
-            ),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String?>(
-              value: _folderId,
-              items: [
-                const DropdownMenuItem(value: null, child: Text('Unfiled')),
-                ...folderProv.folders.map(
-                  (f) => DropdownMenuItem(
-                    value: f.id,
-                    child: Row(
-                      children: [
-                        CircleAvatar(
-                          radius: 6,
-                          backgroundColor: Color(f.colorHex),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(f.name),
-                      ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: _titleCtrl,
+                keyboardType: TextInputType.text,
+                decoration: const InputDecoration(labelText: 'Title'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _bodyCtrl,
+                keyboardType: TextInputType.text,
+                decoration: const InputDecoration(labelText: 'Body'),
+                maxLines: 6,
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String?>(
+                value: _folderId,
+                items: [
+                  const DropdownMenuItem(value: null, child: Text('Unfiled')),
+                  ...folderProv.folders.map(
+                    (f) => DropdownMenuItem(
+                      value: f.id,
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 6,
+                            backgroundColor: Color(f.colorHex),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(f.name),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
-              onChanged: (v) => setState(() => _folderId = v),
-              decoration: const InputDecoration(labelText: 'Folder'),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                const Text('Color:'),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: () async {
-                    final picked = await showDialog<int>(
-                      context: context,
-                      builder: (_) => SimpleDialog(
-                        title: const Text('Pick a color'),
-                        children: [
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: availableColors
-                                .map(
-                                  (c) => InkWell(
-                                    onTap: () => Navigator.pop(context, c),
-                                    child: Container(
-                                      width: 36,
-                                      height: 36,
-                                      decoration: BoxDecoration(
-                                        color: Color(c),
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: Colors.black12,
+                ],
+                onChanged: (v) => setState(() => _folderId = v),
+                decoration: const InputDecoration(labelText: 'Folder'),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const Text('Color:'),
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: () async {
+                      final picked = await showDialog<int>(
+                        context: context,
+                        builder: (_) => SimpleDialog(
+                          title: const Text('Pick a color'),
+                          children: [
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: availableColors
+                                  .map(
+                                    (c) => InkWell(
+                                      onTap: () => Navigator.pop(context, c),
+                                      child: Container(
+                                        width: 36,
+                                        height: 36,
+                                        decoration: BoxDecoration(
+                                          color: Color(c),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: Colors.black12,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                )
-                                .toList(),
-                          ),
-                        ],
+                                  )
+                                  .toList(),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (picked != null) setState(() => _color = picked);
+                    },
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: Color(_color),
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: Colors.black12),
                       ),
-                    );
-                    if (picked != null) setState(() => _color = picked);
-                  },
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: Color(_color),
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Colors.black12),
                     ),
                   ),
-                ),
-                const Spacer(),
-                ElevatedButton(
-                  onPressed: () async {
-                    if (_titleCtrl.text.trim().isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Title is required')),
+                  const Spacer(),
+                  ElevatedButton(
+                    onPressed: () async {
+                      if (_titleCtrl.text.trim().isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Title is required')),
+                        );
+                        return;
+                      }
+                      final isEdit = widget.editIndex != null;
+                      final now = DateTime.now();
+                      final note = NoteModel(
+                        title: _titleCtrl.text.trim(),
+                        body: _bodyCtrl.text.trim(),
+                        createdAt: isEdit
+                            ? (widget.existing?.createdAt ?? now)
+                            : now,
+                        color: _color,
+                        folderId: _folderId,
+                        isCompleted: widget.existing?.isCompleted ?? false,
                       );
-                      return;
-                    }
-                    final isEdit = widget.editIndex != null;
-                    final now = DateTime.now();
-                    final note = NoteModel(
-                      title: _titleCtrl.text.trim(),
-                      body: _bodyCtrl.text.trim(),
-                      createdAt: isEdit
-                          ? (widget.existing?.createdAt ?? now)
-                          : now,
-                      color: _color,
-                      folderId: _folderId,
-                      isCompleted: widget.existing?.isCompleted ?? false,
-                    );
-                    if (isEdit) {
-                      await noteProv.updateAt(widget.editIndex!, note);
-                    } else {
-                      await noteProv.add(note);
-                    }
-                    if (mounted) Navigator.pop(context);
-                  },
-                  child: Text(widget.editIndex == null ? 'Save' : 'Update'),
-                ),
-              ],
-            ),
-          ],
+                      if (isEdit) {
+                        await noteProv.updateAt(widget.editIndex!, note);
+                      } else {
+                        await noteProv.add(note);
+                      }
+                      if (mounted) Navigator.pop(context);
+                    },
+                    child: Text(widget.editIndex == null ? 'Save' : 'Update'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

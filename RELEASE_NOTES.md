@@ -1,32 +1,20 @@
-# GitHub Release Notes - OS Notes v1.0.0
+# GitHub Release Notes - OS Notes v1.0.1
 
-## 🎉 First Official Release!
+## 🚀 New Release!
 
-We're excited to announce the first stable release of **OS Notes** - a comprehensive, cross-platform note-taking application built with Flutter!
+We're excited to announce a new release of **OS Notes** with important improvements and bug fixes.
 
 ### 📱 Download Links
-- **Android APK**: [OS-Notes-v1.0.0.apk](https://github.com/Osama7amed04/OS-Notes/raw/main/releases/OS-Notes-v1.0.0.apk)
+- **Android APK**: [OS-Notes-v1.0.1.apk](https://github.com/Osama7amed04/OS-Notes/releases/download/v1.0.1/OS-Notes-v1.0.1.apk)
 
-### ✨ What's New in v1.0.0
+### ✨ What's New in v1.0.1
 
-#### 🚀 Core Features
-- **Multi-Platform Support**: Runs on Android, iOS, Web, Windows, macOS, and Linux
-- **Smart Note Management**: Create, edit, delete, and search through your notes effortlessly
-- **Folder Organization**: Organize notes into colorful, customizable folders
-- **Offline First**: All data stored locally with SQLite - no internet required
-- **User Authentication**: Secure login system to protect your notes
+#### � Bug Fixes & Improvements
+- شاشة إضافة النوت أصبحت Scrollable ولن يظهر Overflow عند فتح لوحة المفاتيح.
+- تحسينات في الأداء وتجربة المستخدم.
 
-#### 🎨 User Interface
-- **Material Design 3**: Modern, clean interface following Google's latest design guidelines
-- **Responsive Design**: Automatically adapts to different screen sizes and orientations
-- **Color Customization**: Personalize notes and folders with custom colors
-- **Intuitive Navigation**: Easy-to-use interface for all skill levels
-
-#### 🔧 Technical Highlights
-- **Clean Architecture**: Well-structured codebase with separation of concerns
-- **Provider State Management**: Efficient state management throughout the app
-- **SQLite Integration**: Robust local database for reliable data persistence
-- **Cross-Platform Compatibility**: Single codebase running on multiple platforms
+#### � Other Changes
+- تحديثات طفيفة في الكود والواجهة.
 
 ### 📋 System Requirements
 
@@ -44,10 +32,10 @@ We're excited to announce the first stable release of **OS Notes** - a comprehen
 3. Open the downloaded APK file and follow installation prompts
 4. Launch and enjoy your new note-taking companion!
 
-### 🐛 Known Issues
-- None reported in this initial release
+### � Known Issues
+- None reported in this release
 
-### 🔄 What's Next?
+### � What's Next?
 - Cloud synchronization
 - Rich text formatting
 - Note sharing capabilities
@@ -69,4 +57,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Built with ❤️ using Flutter by Osama Elkayyal**
 
-*This release marks the beginning of an exciting journey in mobile app development!*
+*This release marks another step forward in our journey!*
